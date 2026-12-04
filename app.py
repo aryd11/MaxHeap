@@ -257,6 +257,50 @@ header[data-testid="stHeader"] {
     color: #6252F5 !important;
     font-weight: 800 !important;
 }
+/* --------------------------------
+   METRIC CARDS — FULL CENTER
+-------------------------------- */
+
+.st-key-app_frame [data-testid="stMetric"] {
+    text-align: center !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+/* Label (judul) */
+.st-key-app_frame [data-testid="stMetricLabel"] {
+    width: 100% !important;
+    display: flex !important;
+    justify-content: center !important;
+    text-align: center !important;
+}
+
+.st-key-app_frame [data-testid="stMetricLabel"] > div,
+.st-key-app_frame [data-testid="stMetricLabel"] p {
+    width: 100% !important;
+    text-align: center !important;
+    justify-content: center !important;
+    display: flex !important;
+    justify-content: center !important;
+}
+
+/* Value (angka) */
+.st-key-app_frame [data-testid="stMetricValue"] {
+    width: 100% !important;
+    display: flex !important;
+    justify-content: center !important;
+    text-align: center !important;
+}
+
+.st-key-app_frame [data-testid="stMetricValue"] > div {
+    width: 100% !important;
+    text-align: center !important;
+    justify-content: center !important;
+    display: flex !important;
+    justify-content: center !important;
+}
 
 
 /* --------------------------------
@@ -291,7 +335,18 @@ header[data-testid="stHeader"] {
     .st-key-app_frame h2 {
         font-size: 22px !important;
     }
-
+    /* --------------------------------
+       CENTER GRAPHVIZ TREE
+    -------------------------------- */
+    .st-key-app_frame [data-testid="stGraphvizChart"] {
+        display: flex !important;
+        justify-content: center !important;
+        align-items: center !important;
+    }
+    .st-key-app_frame [data-testid="stGraphvizChart"] svg {
+        max-width: 100% !important;
+        height: auto !important;
+    }
 }
 
 </style>
@@ -498,12 +553,16 @@ with st.container(key="app_frame"):
 
                 viz = infer_state(step, _prev_array, total_steps)
 
-                draw_heap_tree(
-                    array=viz["array"],
-                    heap_size=viz["heap_size"],
-                    highlight_indices=viz["highlight_indices"],
-                    action=viz["action"],
-                )
+                # ─── TREE DI TENGAH ───
+                _left, _center, _right = st.columns([1, 2, 1])
+
+                with _center:
+                    draw_heap_tree(
+                        array=viz["array"],
+                        heap_size=viz["heap_size"],
+                        highlight_indices=viz["highlight_indices"],
+                        action=viz["action"],
+                    )
 
                 draw_array_strip(
                     array=viz["array"],

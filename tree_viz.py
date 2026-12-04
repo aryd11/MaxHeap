@@ -1,21 +1,3 @@
-"""
-tree_viz.py — Binary tree visualization for the Max-Heap Sort Visualizer.
-
-Cocok langsung dengan heap.py yang menghasilkan step:
-    {
-        "action":      "Swap" | "Extract Maximum",
-        "explanation": str,
-        "array":       list[int],   # snapshot SETELAH operasi
-    }
-
-Public API:
-    build_dot(array, heap_size, highlight_indices, action) -> str
-    draw_heap_tree(array, heap_size, highlight_indices, action) -> None
-    draw_array_strip(array, heap_size, highlight_indices) -> None
-    infer_state(step, prev_array, total_steps) -> dict
-        Helper: menebak heap_size & highlight dari step heap.py.
-"""
-
 from __future__ import annotations
 
 import math
@@ -25,11 +7,16 @@ import streamlit as st
 
 
 # ---------------------------------------------------------------------------
-# Palette & layout
+# Palette & layout  (SMALL — proporsional)
 # ---------------------------------------------------------------------------
-CANVAS_WIDTH = 900
-LEVEL_HEIGHT = 110
-MARGIN = 60
+CANVAS_WIDTH = 750
+LEVEL_HEIGHT = 85
+MARGIN = 30
+
+FONT_SIZE = 12
+NODE_WIDTH = 0.5
+EDGE_PENWIDTH = 1.3
+ARROWSIZE = 0.5
 
 COLOR_HEAP_FILL = "#BBDEFB"
 COLOR_HEAP_BORDER = "#1565C0"
@@ -80,17 +67,10 @@ def _sanitize_indices(indices: Iterable[int] | None, n: int) -> set[int]:
 # ---------------------------------------------------------------------------
 def infer_state(step: dict, prev_array: Sequence[int] | None,
                 total_steps: int) -> dict:
-    """Karena heap.py tidak menyimpan indices/heap_size, kita tebak dari
-    perbedaan antara prev_array dan step['array'].
-
-    Returns dict siap dipakai build_dot:
-        { "array", "heap_size", "highlight_indices", "action" }
-    """
     arr = list(step["array"])
     n = len(arr)
     action_raw = str(step.get("action", "")).lower()
 
-    # Normalisasi action -> "swap" | "extract" | "compare"
     if "extract" in action_raw:
         action = "extract"
     elif "swap" in action_raw:
@@ -100,17 +80,11 @@ def infer_state(step: dict, prev_array: Sequence[int] | None,
     else:
         action = action_raw
 
-    # Tebak highlight: index yang nilainya berubah antara prev & current
     highlight: list[int] = []
     if prev_array is not None and len(prev_array) == n:
         highlight = [i for i in range(n) if prev_array[i] != arr[i]]
 
-    # Tebak heap_size:
-    # - "extract" -> setelah extract, posisi terakhir sudah sorted.
-    # - selain itu -> heap penuh (belum ada yang final di step itu).
     if action == "extract":
-        # cari index terakhir yang sudah "terkunci" (sorted region di kanan)
-        # gunakan heuristik: index terbesar di mana arr masih menurun dari kanan
         heap_size = n
         for k in range(n - 1, -1, -1):
             if k == n - 1:
@@ -163,15 +137,16 @@ def build_dot(
         "digraph Heap {",
         f'  graph [rankdir=TB, bgcolor="transparent", '
         f'size="{width},{height}", margin=0];',
-        '  node  [shape=circle, style=filled, fontname="Helvetica", '
-        'fontsize=14, width=0.6, fixedsize=true];',
-        f'  edge  [color="{COLOR_EDGE}", penwidth=1.5, arrowsize=0.6];',
+        f'  node  [shape=circle, style=filled, fontname="Helvetica", '
+        f'fontsize={FONT_SIZE}, width={NODE_WIDTH}, fixedsize=true];',
+        f'  edge  [color="{COLOR_EDGE}", penwidth={EDGE_PENWIDTH}, '
+        f'arrowsize={ARROWSIZE}];',
     ]
 
     for i, val in enumerate(array):
         x, y = _node_position(i, width)
         if i in highlight:
-            fill, border, pen = hi_fill, hi_border, 3
+            fill, border, pen = hi_fill, hi_border, 2
             font_color = "#000000"
         elif i >= heap_size:
             fill, border, pen = COLOR_SORTED_FILL, COLOR_SORTED_BORDER, 1
@@ -191,9 +166,9 @@ def build_dot(
             if child >= n:
                 continue
             if i in highlight and child in highlight:
-                color, pen = hi_border, 3
+                color, pen = hi_border, 2
             else:
-                color, pen = COLOR_EDGE, 1.5
+                color, pen = COLOR_EDGE, EDGE_PENWIDTH
             lines.append(
                 f'  n{i} -> n{child} [color="{color}", penwidth={pen}];'
             )
@@ -222,7 +197,7 @@ def draw_heap_tree(
         )
 
     dot = build_dot(array, heap_size, highlight_indices, action)
-    st.graphviz_chart(dot, use_container_width=True)
+    st.graphviz_chart(dot, use_container_width=False)
 
 
 def draw_array_strip(
