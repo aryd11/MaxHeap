@@ -7,6 +7,12 @@ from heap import (
     verify_sorting
 )
 
+from tree_viz import (
+    draw_heap_tree,
+    draw_array_strip,
+    infer_state
+)
+
 
 # 1. Page Config
 
@@ -460,22 +466,6 @@ with st.container(key="app_frame"):
         st.header("Heap Sort Visualization")
 
 
-        # Binary Tree Visualization Placeholder
-
-        with st.container(border=True):
-
-            st.write("**Binary Tree Visualization**")
-
-            st.caption(
-                "Interactive Max-Heap visualization"
-            )
-
-            st.info(
-                "The binary tree visualization will be "
-                "integrated here."
-            )
-
-
         # Step Navigation
 
         if total_steps == 0:
@@ -489,6 +479,37 @@ with st.container(key="app_frame"):
             current = st.session_state.current_step
 
             step = steps[current]
+
+
+            # Binary Tree Visualization
+
+            with st.container(border=True):
+
+                st.write("**Binary Tree Visualization**")
+
+                st.caption(
+                    "Interactive Max-Heap visualization"
+                )
+
+                _prev_array = (
+                    steps[current - 1]["array"]
+                    if current > 0 else None
+                )
+
+                viz = infer_state(step, _prev_array, total_steps)
+
+                draw_heap_tree(
+                    array=viz["array"],
+                    heap_size=viz["heap_size"],
+                    highlight_indices=viz["highlight_indices"],
+                    action=viz["action"],
+                )
+
+                draw_array_strip(
+                    array=viz["array"],
+                    heap_size=viz["heap_size"],
+                    highlight_indices=viz["highlight_indices"],
+                )
 
 
             # Progress
@@ -664,4 +685,3 @@ with st.container(key="app_frame"):
         """,
         unsafe_allow_html=True
     )
-
