@@ -29,6 +29,18 @@ st.set_page_config(
 st.markdown("""
 <style>
 
+html {
+    background: #11111B !important;
+}
+
+body {
+    background: #11111B !important;
+}
+
+.stApp {
+    background: #11111B !important;
+}                       
+            
 /* --------------------------------
    FONT
 -------------------------------- */
@@ -553,7 +565,7 @@ with st.container(key="app_frame"):
 
                 viz = infer_state(step, _prev_array, total_steps)
 
-                # ─── TREE DI TENGAH ───
+                # Tree
                 _left, _center, _right = st.columns([1, 2, 1])
 
                 with _center:

@@ -6,9 +6,8 @@ from typing import Iterable, Sequence
 import streamlit as st
 
 
-# ---------------------------------------------------------------------------
-# Palette & layout  (SMALL — proporsional)
-# ---------------------------------------------------------------------------
+
+# Palette & layout 
 CANVAS_WIDTH = 750
 LEVEL_HEIGHT = 85
 MARGIN = 30
@@ -32,9 +31,7 @@ SWAP_ACTIONS = {"swap", "extract"}
 COMPARE_ACTIONS = {"compare", "heapify"}
 
 
-# ---------------------------------------------------------------------------
 # Layout helpers
-# ---------------------------------------------------------------------------
 def _node_position(index: int, width: int = CANVAS_WIDTH,
                    level_height: int = LEVEL_HEIGHT,
                    margin: int = MARGIN) -> tuple[float, float]:
@@ -62,9 +59,7 @@ def _sanitize_indices(indices: Iterable[int] | None, n: int) -> set[int]:
     return {i for i in indices if isinstance(i, int) and 0 <= i < n}
 
 
-# ---------------------------------------------------------------------------
-# Adapter: tebak heap_size + highlight dari step heap.py
-# ---------------------------------------------------------------------------
+#Translate a step dictionary into a state dictionary for visualization
 def infer_state(step: dict, prev_array: Sequence[int] | None,
                 total_steps: int) -> dict:
     arr = list(step["array"])
@@ -97,9 +92,7 @@ def infer_state(step: dict, prev_array: Sequence[int] | None,
     }
 
 
-# ---------------------------------------------------------------------------
 # Pure renderer
-# ---------------------------------------------------------------------------
 def build_dot(
     array: Sequence[int],
     heap_size: int | None = None,
@@ -169,10 +162,7 @@ def build_dot(
     lines.append("}")
     return "\n".join(lines)
 
-
-# ---------------------------------------------------------------------------
 # Streamlit entry points
-# ---------------------------------------------------------------------------
 def draw_heap_tree(
     array: Sequence[int],
     heap_size: int | None = None,
@@ -190,6 +180,8 @@ def draw_heap_tree(
         )
 
     dot = build_dot(array, heap_size, highlight_indices, action)
+
+    # Render the graph using Streamlit's graphviz_chart
     st.graphviz_chart(dot, use_container_width=False)
 
 
@@ -217,5 +209,5 @@ def draw_array_strip(
             col.markdown(f"{val}")
 
     st.caption(
-        "🟦 active heap · 🟩 sorted · 🟨 comparing · 🟥 swapping"
+        "🟦 active heap · 🟩 sorted · 🟥 swapping"
     )
