@@ -25,14 +25,14 @@ def heapify(arr, n, i, steps):
         largest = right
 
     if largest != i:
-        parent_val, child_val = arr[i], arr[largest]
-        arr[i], arr[largest] = arr[largest], arr[i]         
+        parent_val, child_val = arr[i], arr[largest]         
         steps.append({
             "action": "Swap",
             "explanation": f"Swap {parent_val} and {child_val}",
             "array": arr.copy(),       
             "swap_indices": [i, largest],   
         })
+        arr[i], arr[largest] = arr[largest], arr[i]
         heapify(arr, n, largest, steps)
 
 
@@ -42,20 +42,30 @@ def heap_sort(arr):
     steps = []
     n = len(arr)
 
+
+    steps.append({
+        "action": "Setup",
+        "explanation": "The tree is ready",
+        "array": arr.copy(),
+        "swap_indices": [],          
+        "sorted_from": n,            
+    })   
+
     # Build Max-Heap
     for i in range(n // 2 - 1, -1, -1):
         heapify(arr, n, i, steps)
 
     # Extract elements
     for i in range(n - 1, 0, -1):
-        arr[0], arr[i] = arr[i], arr[0]
+
         steps.append({
             "action": "Extract Maximum",
-            "explanation": f"Move maximum element {arr[i]} to its final position.",
+            "explanation": f"Move maximum element {arr[0]} to its final position index {i}.",
             "array": arr.copy(),
             "swap_indices": [0, i],
             "sorted_from": i,         
         })
+        arr[0], arr[i] = arr[i], arr[0]
         heapify(arr, i, 0, steps)
 
     return arr, steps

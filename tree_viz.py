@@ -65,7 +65,8 @@ def _sanitize_indices(indices: Iterable[int] | None, n: int) -> set[int]:
 # ---------------------------------------------------------------------------
 # Adapter: tebak heap_size + highlight dari step heap.py
 # ---------------------------------------------------------------------------
-def infer_state(step, prev_array, total_steps):
+def infer_state(step: dict, prev_array: Sequence[int] | None,
+                total_steps: int) -> dict:
     arr = list(step["array"])
     n = len(arr)
     action_raw = str(step.get("action", "")).lower()
@@ -76,22 +77,15 @@ def infer_state(step, prev_array, total_steps):
         action = "swap"
     elif "compare" in action_raw or "heapify" in action_raw:
         action = "compare"
+    elif "setup" in action_raw or "complete" in action_raw:
+        action = "neutral"
     else:
         action = action_raw
 
     highlight = _sanitize_indices(step.get("swap_indices"), n)
 
-    # Use explicit sorted boundary when provided, else infer for extract
     if "sorted_from" in step:
         heap_size = step["sorted_from"]
-    elif action == "extract":
-        # monotone boundary from the right: find first index where arr[k] <= arr[k+1]
-        heap_size = n
-        for k in range(n - 1, -1, -1):
-            if k == n - 1 or arr[k] <= arr[k + 1]:
-                heap_size = k
-            else:
-                break
     else:
         heap_size = n
 
@@ -129,7 +123,8 @@ def build_dot(
     elif action in COMPARE_ACTIONS:
         hi_fill, hi_border = COLOR_COMPARE_FILL, COLOR_COMPARE_BORDER
     else:
-        hi_fill, hi_border = COLOR_COMPARE_FILL, COLOR_COMPARE_BORDER
+        # For "Setup", "Complete", or unknown actions
+        hi_fill, hi_border = COLOR_HEAP_FILL, COLOR_HEAP_BORDER
 
     lines: list[str] = [
         "digraph Heap {",
