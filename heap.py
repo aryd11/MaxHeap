@@ -21,19 +21,18 @@ def heapify(arr, n, i, steps):
 
     if left < n and arr[left] > arr[largest]:
         largest = left
-
     if right < n and arr[right] > arr[largest]:
         largest = right
 
     if largest != i:
+        parent_val, child_val = arr[i], arr[largest]
+        arr[i], arr[largest] = arr[largest], arr[i]         
         steps.append({
             "action": "Swap",
-            "explanation": f"Swap {arr[i]} and {arr[largest]}",
-            "array": arr.copy()
+            "explanation": f"Swap {parent_val} and {child_val}",
+            "array": arr.copy(),       
+            "swap_indices": [i, largest],   
         })
-
-        arr[i], arr[largest] = arr[largest], arr[i]
-
         heapify(arr, n, largest, steps)
 
 
@@ -50,17 +49,16 @@ def heap_sort(arr):
     # Extract elements
     for i in range(n - 1, 0, -1):
         arr[0], arr[i] = arr[i], arr[0]
-
         steps.append({
             "action": "Extract Maximum",
             "explanation": f"Move maximum element {arr[i]} to its final position.",
-            "array": arr.copy()
+            "array": arr.copy(),
+            "swap_indices": [0, i],
+            "sorted_from": i,         
         })
-
         heapify(arr, i, 0, steps)
 
     return arr, steps
-
 
 # Verify sorting correctness
 def verify_sorting(arr):
