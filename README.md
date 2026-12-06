@@ -4,7 +4,7 @@ An interactive, step-by-step visualization of the **Max-Heap** data structure an
 
 ## Why we built this
 
-We wanted to bridge the gap between the *Data Structures* course (where the Max-Heap is taught as abstract array indices and tree properties) and the *Programming Algorithms* course (where Heap Sort is taught as a set of loops and swaps). 
+We wanted to bridge the gap between the Data Structure course (where the Max-Heap is taught as abstract array indices and tree properties) and the *Programming Algorithms* course (where Heap Sort is taught as a set of loops and swaps). 
 
 Usually, you have to mentally map the code to the tree. This app puts them side-by-side. You can step through every comparison, swap, and extraction, watching the binary tree and the flat array update in perfect sync. It’s built to be a reusable learning artifact for future cohorts—press **Next**, and actually *see* the algorithm work.
 
