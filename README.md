@@ -3,6 +3,8 @@
 
 An interactive, step-by-step visualization of the **Max-Heap** data structure and the **Heap Sort** algorithm.
 
+🔗 **Live Demo:** [https://maxheapviz.streamlit.app]
+
 ## Why We Built This
 
 We wanted to bridge the gap between the *Data Structures* course, where the Max-Heap is introduced through abstract concepts such as array indices, binary tree properties, and heap operations, and the *Programming Algorithms* course, where Heap Sort is implemented through code, loops, comparisons, and swaps.
