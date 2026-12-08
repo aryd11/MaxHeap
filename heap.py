@@ -68,6 +68,14 @@ def heap_sort(arr):
         arr[0], arr[i] = arr[i], arr[0]
         heapify(arr, i, 0, steps)
 
+    steps.append({
+        "action": "Complete",
+        "explanation": "The array is fully sorted!",
+        "array": arr.copy(),
+        "swap_indices": [],
+        "sorted_from": 0, 
+    })
+
     return arr, steps
 
 # Verify sorting correctness
